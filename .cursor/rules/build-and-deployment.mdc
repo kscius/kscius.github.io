@@ -1,0 +1,121 @@
+---
+globs:
+  - "**/*.scss"
+  - "**/*.css"
+  - "**/*.html"
+  - "package.json"
+  - "*.config.js"
+description: "Build, compilación y deployment del proyecto"
+---
+
+# Build y Deployment
+
+## Sistema de Build
+
+### Compilación SCSS
+
+- **SIEMPRE** compila SCSS a CSS antes de commitear cambios
+- **USA** herramientas modernas cuando sea posible:
+  - `sass` (Dart Sass) - recomendado
+  - `node-sass` (deprecated, evitar)
+  - CodeKit3 (actual, pero no reproducible)
+
+### Scripts de Build (Recomendado)
+
+Si se implementa `package.json`, incluir scripts:
+
+```json
+{
+  "scripts": {
+    "build:css": "sass scss/pillar-1.scss:css/pillar-1.css --style compressed",
+    "build:all": "npm run build:css",
+    "watch": "sass --watch scss:css",
+    "validate:html": "html-validate index.html",
+    "validate:css": "stylelint css/*.css"
+  }
+}
+```
+
+### Orden de Compilación
+
+1. **COMPILA** todos los archivos SCSS a CSS
+2. **VALIDA** HTML y CSS
+3. **OPTIMIZA** assets (imágenes, minificación)
+4. **VERIFICA** que todas las rutas sean correctas
+
+## Optimización Pre-Deploy
+
+### Minificación
+
+- **MINIFICA** CSS para producción (`--style compressed` en Sass)
+- **MINIFICA** JavaScript si existe
+- **OPTIMIZA** imágenes (WebP, compresión)
+
+### Validación
+
+- **VALIDA** HTML con W3C Validator o `html-validate`
+- **VALIDA** CSS con W3C CSS Validator o `stylelint`
+- **VERIFICA** que no haya enlaces rotos
+- **TESTEA** en modo local antes de hacer push
+
+### Verificación de Rutas
+
+- **VERIFICA** que todas las rutas sean relativas (no absolutas)
+- **TESTEA** que el sitio funcione desde la raíz del repositorio
+- **CONFIRMA** que recursos externos (CDN) estén accesibles
+
+## GitHub Pages Deployment
+
+### Proceso
+
+1. **COMMITEA** cambios a la rama `main` (o `gh-pages` según configuración)
+2. **ESPERA** el deploy automático de GitHub Pages (1-2 minutos)
+3. **VERIFICA** el sitio en `https://kscius.github.io`
+4. **TESTEA** funcionalidad y enlaces
+
+### Troubleshooting
+
+- Si el deploy falla, revisa GitHub Actions o Pages settings
+- Verifica que no haya errores de sintaxis en HTML/CSS
+- Confirma que los archivos estén en la rama correcta
+- Revisa que las rutas de recursos sean correctas
+
+### Cache Busting
+
+- **CONSIDERA** versionar archivos CSS/JS: `pillar-1.v2.css`
+- **USA** query strings si es necesario: `pillar-1.css?v=2`
+- **ACTUALIZA** referencias en HTML cuando cambies versiones
+
+## Build System Moderno (Recomendación Futura)
+
+### Implementación Sugerida
+
+1. **CREA** `package.json` con dependencias:
+   - `sass` para compilación SCSS
+   - `html-validate` para validación HTML
+   - `stylelint` para linting CSS
+
+2. **CONFIGURA** scripts de build y watch
+
+3. **AGREGA** `.gitignore` para `node_modules/`
+
+4. **DOCUMENTA** proceso en README.md
+
+### Ventajas
+
+- ✅ Reproducible (no depende de CodeKit3)
+- ✅ Automatizable (scripts npm)
+- ✅ Validación integrada
+- ✅ Mejor para colaboración
+
+## Checklist Pre-Deploy
+
+- [ ] SCSS compilado a CSS
+- [ ] HTML validado
+- [ ] CSS validado
+- [ ] Imágenes optimizadas
+- [ ] Rutas verificadas (relativas)
+- [ ] Enlaces externos funcionando
+- [ ] Test local exitoso
+- [ ] Commit y push realizados
+- [ ] Deploy verificado en GitHub Pages

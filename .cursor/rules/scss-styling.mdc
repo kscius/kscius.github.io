@@ -1,0 +1,106 @@
+---
+globs:
+  - "**/*.scss"
+  - "**/*.css"
+description: "Estándares y convenciones para SCSS/CSS en este proyecto"
+---
+
+# Estándares SCSS/CSS
+
+## Organización de Archivos SCSS
+
+### Estructura de Imports
+
+- **SIEMPRE** importa Bootstrap primero: `@import "bootstrap/scss/bootstrap.scss";`
+- **DESPUÉS** importa variables y mixins personalizados
+- **FINALMENTE** importa estilos específicos del componente/tema
+
+### Variables y Temas
+
+- **USA** variables SCSS para colores, espaciados, tipografías
+- **DEFINE** variables de tema al inicio del archivo (antes de imports):
+  ```scss
+  $theme-color-primary: #434E5E;
+  $theme-text-color-primary: #434E5E;
+  $theme-bg-light: #F7F8FA;
+  ```
+- **USA** `$theme-colors` map para sobrescribir colores de Bootstrap:
+  ```scss
+  $theme-colors: (
+    "primary": $theme-color-primary,
+    "secondary": $theme-text-color-secondary,
+  );
+  ```
+
+### Nomenclatura
+
+- **USA** kebab-case para nombres de clases: `.section-title`, `.entry-header`
+- **USA** camelCase para variables SCSS: `$themeColorPrimary`
+- **USA** guiones bajos para archivos parciales: `_variables.scss`, `_mixins.scss`
+
+### Organización de Estilos
+
+- **AGRUPA** estilos relacionados (componentes, utilidades, layout)
+- **USA** comentarios para secciones: `/*************************** Pillar Styles ****************************/`
+- **MANTÉN** un orden lógico: base → layout → componentes → utilidades
+
+### Uso de Bootstrap
+
+- **RESPETA** las clases de utilidad de Bootstrap antes de crear estilos custom
+- **USA** el sistema de grid de Bootstrap (`container`, `row`, `col-*`)
+- **EXTIENDE** componentes de Bootstrap usando `@extend` cuando sea apropiado
+- **SOBRESCRIBE** variables de Bootstrap antes de importar, no después
+
+### Mixins y Funciones
+
+- **USA** mixins de Bootstrap cuando estén disponibles: `@include media-breakpoint-up(md)`
+- **CREA** mixins reutilizables para patrones comunes
+- **USA** funciones de Bootstrap: `lighten()`, `darken()`, `rgba()`
+
+### Especificidad y Selectores
+
+- **EVITA** selectores anidados profundos (máximo 3 niveles)
+- **USA** clases específicas en lugar de aumentar especificidad con `!important`
+- **PREFIERE** clases utilitarias sobre estilos inline o muy específicos
+
+### Responsive Design
+
+- **USA** breakpoints de Bootstrap: `sm`, `md`, `lg`, `xl`, `xxl`
+- **USA** mixins de media queries: `@include media-breakpoint-up(md) { ... }`
+- **IMPLEMENTA** mobile-first: estilos base para móvil, luego media queries para pantallas grandes
+
+### Compilación
+
+- **COMPILA** SCSS a CSS antes de commitear (o usa build system)
+- **MINIFICA** CSS para producción
+- **MANTÉN** archivos fuente SCSS y compilados CSS sincronizados
+
+### Ejemplo de Estructura Correcta
+
+```scss
+/*! 
+ * Template Name: Pillar - Bootstrap 5 Resume/CV Template
+ * Version: Bootstrap 5 v2.0
+*/
+
+// Define theme colour scheme
+$theme-color-primary: #434E5E;
+$theme-text-color-primary: #434E5E;
+$theme-bg-light: #F7F8FA;
+
+// Override Bootstrap variables
+$theme-colors: (
+  "primary": $theme-color-primary,
+  "secondary": $theme-text-color-secondary,
+);
+
+// Import Bootstrap
+@import "bootstrap/scss/bootstrap.scss";
+
+// Custom styles
+body {
+  font-family: 'Roboto', sans-serif;
+  background: $theme-bg-light;
+  color: $theme-text-color-primary;
+}
+```

@@ -1,0 +1,54 @@
+---
+globs:
+  - "**/*"
+description: "Contexto y estructura del proyecto kscius.github.io"
+---
+
+# Contexto del Proyecto
+
+Este es un sitio estático de GitHub Pages que sirve como CV/Resume personal de Mitzael Serna.
+
+## Stack Tecnológico
+
+- **HTML5**: Página única estática (`index.html`)
+- **Bootstrap 5**: Framework CSS (SCSS) - librería keystone principal
+- **FontAwesome**: Iconos y símbolos
+- **SCSS**: Preprocesador CSS con 6 variantes de tema (pillar-1 a pillar-6)
+- **GitHub Pages**: Hosting y deployment automático
+
+## Estructura de Directorios
+
+```
+kscius.github.io/
+├── index.html          # Página principal (resume)
+├── scss/               # Archivos SCSS fuente
+│   ├── pillar-*.scss  # Variantes de tema (1-6)
+│   └── bootstrap/      # Bootstrap 5 SCSS
+├── css/                # CSS compilado
+│   └── pillar-*.css    # CSS compilado de cada tema
+├── fontawesome/        # FontAwesome (versión local)
+├── assets/             # Assets duplicados (revisar necesidad)
+└── .cursor/rules/      # Reglas de Cursor AI
+```
+
+## Convenciones de Nombres
+
+- **Archivos CSS/SCSS**: kebab-case (ej: `pillar-1.scss`)
+- **HTML**: lowercase, descriptivo (`index.html`)
+- **Directorios**: lowercase, plural cuando aplica (`scss/`, `css/`, `assets/`)
+
+## Estado Actual
+
+- ✅ Sitio funcional en GitHub Pages
+- ⚠️ Estilos inline en HTML (deberían estar en archivos externos)
+- ⚠️ Duplicación de assets (root y `assets/`)
+- ⚠️ Sin build system moderno (depende de CodeKit3)
+- ⚠️ Sin gestión de dependencias (Bootstrap/FontAwesome incluidos manualmente)
+
+## Objetivos de Mejora
+
+1. Separar estilos inline a archivos CSS externos
+2. Implementar build system moderno (npm scripts o similar)
+3. Eliminar duplicación de assets
+4. Considerar CDN para Bootstrap/FontAwesome vs. archivos locales
+5. Agregar validación HTML/CSS en el proceso de build
